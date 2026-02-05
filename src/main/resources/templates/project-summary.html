@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Project Summary Report</title>
+</head>
+
+<body style="
+    font-family: Arial;
+    background:#f3f4f6;
+">
+
+<div style="
+    max-width:1000px;
+    margin:40px auto;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+">
+
+<h2 style="text-align:center;">📊 Project Summary Report</h2>
+
+<a href="/projects"
+   style="
+      padding:8px 14px;
+      background:#6366f1;
+      color:white;
+      text-decoration:none;
+      border-radius:6px;
+   ">
+⬅ Back to Projects
+</a>
+
+<br><br>
+
+<table border="1" style="width:100%; border-collapse:collapse; text-align:center;">
+
+<tr style="background:#e0e7ff;">
+    <th>Project</th>
+    <th>Total Tasks</th>
+    <th>Completed</th>
+    <th>Pending</th>
+    <th>Total Hours</th>
+</tr>
+
+<tr th:each="r : ${list}">
+    <td th:text="${r.name}"></td>
+    <td th:text="${r.totalTasks}"></td>
+    <td th:text="${r.completed}"></td>
+    <td th:text="${r.pending}"></td>
+    <td th:text="${r.totalHours}"></td>
+</tr>
+
+</table>
+
+</div>
+
+</body>
+</html>

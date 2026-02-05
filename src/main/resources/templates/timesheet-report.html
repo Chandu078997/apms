@@ -1,0 +1,17 @@
+<h2>Report</h2>
+
+Total Hours: <b th:text="${total}"></b>
+
+<table border="1">
+<tr>
+<th>Date</th><th>User</th><th>Hours</th>
+</tr>
+
+<tr th:each="t:${list}">
+<td th:text="${t.workDate}"></td>
+<td th:text="${t.user.name}"></td>
+<td th:text="${t.hours}"></td>
+</tr>
+</table>
+
+<a href="/timesheets">Back</a>

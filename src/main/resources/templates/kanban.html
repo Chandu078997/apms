@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Kanban Board</title>
+
+    <style>
+        .board {
+            display: flex;
+            gap: 20px;
+        }
+
+        .column {
+            width: 30%;
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .task {
+            background: white;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        h3 {
+            text-align: center;
+        }
+
+        a {
+            margin-right: 5px;
+        }
+    </style>
+</head>
+
+
+<body>
+
+<h2>Kanban Board</h2>
+
+<div class="board">
+
+    <!-- TODO -->
+    <div class="column">
+        <h3>TODO</h3>
+
+        <div th:each="t : ${todoTasks}" class="task">
+            <b th:text="${t.title}"></b><br>
+
+            <a th:href="@{/tasks/{id}/move/IN_PROGRESS(id=${t.id})}">
+                Start
+            </a>
+        </div>
+    </div>
+
+
+    <!-- IN PROGRESS -->
+    <div class="column">
+        <h3>IN PROGRESS</h3>
+
+        <div th:each="t : ${progressTasks}" class="task">
+            <b th:text="${t.title}"></b><br>
+
+            <a th:href="@{/tasks/{id}/move/DONE(id=${t.id})}">
+                Done
+            </a>
+        </div>
+    </div>
+
+
+    <!-- DONE -->
+    <div class="column">
+        <h3>DONE</h3>
+
+        <div th:each="t : ${doneTasks}" class="task">
+            <b th:text="${t.title}"></b><br>
+
+            ✅ Completed
+        </div>
+    </div>
+
+</div>
+
+<br>
+<a href="/tasks">Back to Tasks</a>
+<div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>

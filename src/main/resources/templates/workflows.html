@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Workflow Rules</title>
+</head>
+<body style="font-family: Arial; background: #f0f4ff; padding: 30px;">
+
+<h2 style="text-align:center; color:#333;">⚙ Workflow Rules</h2>
+
+<a href="/workflows/new" style="
+    background:#10b981; color:white; padding:10px 14px; border-radius:8px;
+    text-decoration:none; font-weight:bold; margin-bottom:15px; display:inline-block;">
+➕ Add Rule
+</a>
+
+<table style="width:100%; border-collapse:collapse; text-align:center;">
+<tr style="background:#6366f1; color:white;">
+    <th>Trigger</th>
+    <th>Action</th>
+    <th>Message</th>
+    <th>Actions</th>
+</tr>
+
+<tr th:each="r:${rules}" style="border-bottom:1px solid #ddd;">
+    <td th:text="${r.triggerType}" style="padding:8px;"></td>
+    <td th:text="${r.actionType}" style="padding:8px;"></td>
+    <td th:text="${r.message}" style="padding:8px;"></td>
+    <td style="padding:8px;">
+        <a th:href="@{'/workflows/edit/' + ${r.id}}" style="
+            background:#3b82f6; color:white; padding:6px 10px; border-radius:6px; text-decoration:none;">
+        Edit
+        </a>
+        <a th:href="@{'/workflows/delete/' + ${r.id}}" style="
+            background:#ef4444; color:white; padding:6px 10px; border-radius:6px; text-decoration:none;">
+        Delete
+        </a>
+    </td>
+</tr>
+</table>
+
+<div style="margin-top:20px; text-align:center;">
+    <a href="/" style="text-decoration:none; color:#2563eb; font-weight:bold;">⬅ Back</a>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

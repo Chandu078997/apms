@@ -1,0 +1,254 @@
+ <!--  <!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+
+    <style>
+        body {
+            font-family: Arial;
+        }
+
+        .field {
+            margin-bottom: 12px;
+        }
+
+        .password-box {
+            position: relative;
+            display: inline-block;
+        }
+
+        .eye {
+            position: absolute;
+            right: 8px;
+            top: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Register</h2>
+
+<form action="/register" method="post">
+
+    <div class="field">
+        Name:
+        <input type="text" name="name" required />
+    </div>
+
+    <div class="field">
+        Email:
+        <input type="email" name="email" required />
+    </div>
+
+    <div class="field password-box">
+        Password:
+        <input type="password" id="password" name="password" required minlength="4"/>
+  <span class="eye" onclick="togglePassword()">👁</span>
+    </div>
+
+    <div class="field">
+        Role:
+        <select name="role" required>
+            <option value="">-- Select Role --</option>
+            <option>ADMIN</option>
+            <option>MANAGER</option>
+            <option>LEAD</option>
+            <option>MEMBER</option>
+            <option>CLIENT</option>
+        </select>
+    </div>
+
+    <button type="submit">Register</button>
+
+</form>
+
+
+<p>
+Already have an account?
+<a href="/">Login here</a>
+</p>
+
+
+<script>
+    function togglePassword() {
+        const pwd = document.getElementById("password");
+
+        if (pwd.type === "password") {
+            pwd.type = "text";
+        } else {
+            pwd.type = "password";
+        }
+    }
+</script>
+
+</body>
+</html>
+
+
+</body>
+</html>
+
+-->
+
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Register</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg,#2563eb,#7c3aed);
+            padding-bottom: 70px; /* space for footer */
+        }
+
+        /* Center card */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 90vh;
+        }
+
+        .card {
+            background: white;
+            width: 360px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .field {
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            font-size: 14px;
+        }
+
+        input, select {
+            padding: 9px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-top: 4px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #6366f1;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        button:hover {
+            background: #4f46e5;
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .eye {
+            position: absolute;
+            right: 10px;
+            top: 32px;
+            cursor: pointer;
+        }
+
+        .login-link {
+            text-align: center;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .login-link a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>📝 Register</h2>
+
+        <form action="/register" method="post">
+
+            <div class="field">
+                Name:
+                <input type="text" name="name" required />
+            </div>
+
+            <div class="field">
+                Email:
+                <input type="email" name="email" required />
+            </div>
+
+            <div class="field password-box">
+                Password:
+                <input type="password" id="password" name="password" required minlength="4"/>
+                <span class="eye" onclick="togglePassword()">👁</span>
+            </div>
+
+            <div class="field">
+                Role:
+                <select name="role" required>
+                    <option value="">-- Select Role --</option>
+                    <option>ADMIN</option>
+                    <option>MANAGER</option>
+                    <option>LEAD</option>
+                    <option>MEMBER</option>
+                    <option>CLIENT</option>
+                </select>
+            </div>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="/">Login here</a>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Footer Fragment -->
+<div th:replace="fragments/footer :: footer"></div>
+
+
+<script>
+    function togglePassword() {
+        const pwd = document.getElementById("password");
+        pwd.type = pwd.type === "password" ? "text" : "password";
+    }
+</script>
+
+</body>
+</html>
+

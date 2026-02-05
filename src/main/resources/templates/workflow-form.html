@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add/Edit Workflow Rule</title>
+</head>
+<body style="font-family: Arial; background: #f0f4ff; padding: 30px;">
+
+<h2 style="text-align:center; color:#333;">➕ Add/Edit Workflow Rule</h2>
+
+<form action="/workflows/save" method="post" style="display:flex; flex-direction:column; gap:15px; max-width:500px; margin:auto;">
+
+<label>Trigger Type:</label>
+<select name="triggerType" style="padding:10px; border-radius:6px; border:1px solid #ccc;">
+    <option>DEADLINE_MISSED</option>
+    <option>TASK_DONE</option>
+    <option>OVERLOAD</option>
+</select>
+
+<label>Action Type:</label>
+<select name="actionType" style="padding:10px; border-radius:6px; border:1px solid #ccc;">
+    <option>EMAIL</option>
+    <option>ESCALATE</option>
+</select>
+
+<label>Message:</label>
+<input type="text" name="message" required style="padding:10px; border-radius:6px; border:1px solid #ccc;"/>
+
+<button type="submit" style="
+    padding:12px; background:#6366f1; color:white; border:none; border-radius:8px; font-weight:bold; cursor:pointer;">
+Save
+</button>
+
+</form>
+
+<div style="text-align:center; margin-top:15px;">
+    <a href="/workflows" style="text-decoration:none; color:#2563eb; font-weight:bold;">⬅ Back</a>
+</div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

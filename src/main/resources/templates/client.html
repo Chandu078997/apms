@@ -1,0 +1,110 @@
+<!--  <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Client Dashboard</title></head>
+
+<body>
+
+<h2>🧑‍💼 Client Dashboard</h2>
+
+<ul>
+    <li><a href="/projects">📁 My Projects</a></li>
+    <li><a href="/tasks">📝 View Tasks</a></li>
+</ul>
+
+<a href="/logout">Logout</a>
+<div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>
+
+-->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Client Dashboard</title>
+</head>
+
+<body style="
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg,#4facfe,#00f2fe);
+    margin:0;
+    padding:0;
+">
+
+<div style="
+    max-width:700px;
+    margin:60px auto;
+    background:white;
+    padding:35px;
+    border-radius:12px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.2);
+    text-align:center;
+">
+
+<h2 style="
+    color:#333;
+    margin-bottom:30px;
+">
+🧑‍💼 Client Dashboard
+</h2>
+
+<ul style="
+    list-style:none;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+">
+
+    <li>
+        <a href="/projects" style="
+            display:block;
+            padding:14px;
+            text-decoration:none;
+            background:#6366f1;
+            color:white;
+            border-radius:10px;
+            font-size:16px;
+            font-weight:bold;
+        ">
+        📁 My Projects
+        </a>
+    </li>
+
+    <li>
+        <a href="/tasks" style="
+            display:block;
+            padding:14px;
+            text-decoration:none;
+            background:#10b981;
+            color:white;
+            border-radius:10px;
+            font-size:16px;
+            font-weight:bold;
+        ">
+        📝 View Tasks
+        </a>
+    </li>
+
+</ul>
+
+<br>
+
+<a href="/logout" style="
+    color:#dc2626;
+    font-weight:bold;
+    text-decoration:none;
+">
+Logout
+</a>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+</div>
+
+</body>
+</html>
+
+

@@ -1,0 +1,234 @@
+  <!--  <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Task Details</title>
+</head>
+<body>
+
+<h2>📌 Task Details</h2>
+
+<p><b>Title:</b> <span th:text="${task.title}"></span></p>
+<p><b>Status:</b> <span th:text="${task.status}"></span></p>
+
+<hr>
+
+<h3>💬 Comments</h3>
+
+<div th:each="c : ${comments}">
+    <p>
+        <b th:text="${c.user.name}"></b> :
+        <span th:text="${c.message}"></span>
+        <small th:text="${#temporals.format(c.createdAt, 'dd-MM-yyyy HH:mm')}"></small>
+    </p>
+</div>
+
+
+
+<hr>
+
+<h3>Add Comment</h3>
+
+<form th:action="@{'/tasks/' + ${task.id} + '/comment'}" method="post">
+    <textarea name="message" required></textarea><br><br>
+    <button type="submit">Add Comment</button>
+</form>
+
+<br>
+
+<h3>Attachment</h3>
+
+<div th:if="${task.fileName == null}">
+    No attachment
+</div>
+
+<div th:if="${task.fileName != null}">
+    File Name: <span th:text="${task.fileName}"></span>
+    <br><br>
+    <a th:if="${t.attachmentPath!=null}"th:href="@{'/tasks/download/' + ${task.id}}">
+        📎 Download File
+    </a>
+    <a th:if="${task.attachmentPath != null}"
+   th:href="@{'/tasks/delete-attachment/' + ${task.id}}"
+   style="color:red;">
+   ❌ Delete Attachment
+</a>
+    
+</div>
+
+
+<a href="/tasks">⬅ Back</a>
+
+</body>
+</html>
+
+-->
+
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Task Details</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg,#2563eb,#7c3aed);
+            padding-bottom: 70px; /* footer space */
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            padding: 40px 15px;
+        }
+
+        .card {
+            background: white;
+            width: 700px;
+            padding: 25px 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        }
+
+        h2, h3 {
+            margin-top: 0;
+        }
+
+        hr {
+            margin: 20px 0;
+        }
+
+        /* comments */
+        .comment {
+            background: #f3f4f6;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .comment small {
+            color: gray;
+            font-size: 11px;
+            float: right;
+        }
+
+        textarea {
+            width: 100%;
+            height: 80px;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #6366f1;
+            color: white;
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4f46e5;
+        }
+
+        .attachment-box {
+            background: #f9fafb;
+            padding: 12px;
+            border-radius: 6px;
+        }
+
+        .attachment-box a {
+            margin-right: 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #2563eb;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>📌 Task Details</h2>
+
+        <p><b>Title:</b> <span th:text="${task.title}"></span></p>
+        <p><b>Status:</b> <span th:text="${task.status}"></span></p>
+
+        <hr>
+
+        <!-- Comments -->
+        <h3>💬 Comments</h3>
+
+        <div th:each="c : ${comments}" class="comment">
+            <b th:text="${c.user.name}"></b> :
+            <span th:text="${c.message}"></span>
+            <small th:text="${#temporals.format(c.createdAt, 'dd-MM-yyyy HH:mm')}"></small>
+        </div>
+
+        <hr>
+
+        <!-- Add Comment -->
+        <h3>Add Comment</h3>
+
+        <form th:action="@{'/tasks/' + ${task.id} + '/comment'}" method="post">
+            <textarea name="message" required></textarea><br><br>
+            <button type="submit">Add Comment</button>
+        </form>
+
+        <hr>
+
+        <!-- Attachment -->
+        <h3>📎 Attachment</h3>
+
+        <div class="attachment-box">
+
+            <div th:if="${task.fileName == null}">
+                No attachment
+            </div>
+
+            <div th:if="${task.fileName != null}">
+                File Name:
+                <span th:text="${task.fileName}"></span>
+                <br><br>
+
+                <!-- FIXED variable here -->
+                <a th:if="${task.attachmentPath != null}"
+                   th:href="@{'/tasks/download/' + ${task.id}}">
+                   📥 Download
+                </a>
+
+                <a th:if="${task.attachmentPath != null}"
+                   th:href="@{'/tasks/delete-attachment/' + ${task.id}}"
+                   style="color:red;">
+                   ❌ Delete
+                </a>
+            </div>
+
+        </div>
+
+        <a href="/tasks" class="back-link">⬅ Back to Tasks</a>
+
+    </div>
+
+</div>
+
+
+<!-- Footer Fragment -->
+<div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>
+

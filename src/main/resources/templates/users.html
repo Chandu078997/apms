@@ -1,0 +1,108 @@
+<!--  <h3>User List</h3>
+<ul id="list"></ul>
+
+<script>
+fetch("/users")   // your Spring Boot controller
+  .then(r => r.json())
+  .then(data => {
+    const ul = document.getElementById("list");
+    data.forEach(u=>{
+      ul.innerHTML += "<li>"+u.name+"</li>";
+    });
+  });
+</script>
+
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>User List</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg,#e0e7ff,#f8fafc);
+        padding-bottom: 70px;
+    }
+
+    h3 {
+        text-align: center;
+        margin-top: 30px;
+        font-size: 26px;
+        color: #333;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: 40px auto;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    li {
+        padding: 12px;
+        margin: 8px 0;
+        background: #f3f4f6;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: 0.2s;
+    }
+
+    li:hover {
+        background: #e0e7ff;
+        transform: translateX(4px);
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 8px 14px;
+        background: #6366f1;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+</style>
+</head>
+
+<body>
+
+<h3>👤 User List</h3>
+
+<div class="container">
+
+    <ul id="list"></ul>
+
+    <a href="/" class="back-btn">⬅ Back</a>
+
+</div>
+
+
+<!-- Your existing script (unchanged) -->
+<script>
+fetch("/users")   // your Spring Boot controller
+  .then(r => r.json())
+  .then(data => {
+    const ul = document.getElementById("list");
+    data.forEach(u=>{
+      ul.innerHTML += "<li>"+u.name+"</li>";
+    });
+  });
+</script>
+
+
+<!-- Footer -->
+<div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>
+

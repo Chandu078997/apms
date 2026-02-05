@@ -1,0 +1,233 @@
+ <!--  <!DOCTYPE html>
+<html>
+<body>
+<h2>Create Task</h2>
+
+<form action="/tasks/save" method="post" enctype="multipart/form-data">
+
+Title:
+<input type="text" name="title" required/><br><br>
+
+Status:
+<select name="status">
+    <option>TODO</option>
+    <option>IN_PROGRESS</option>
+    <option>DONE</option>
+</select>
+<br><br>
+<button type="submit">Filter</button>
+
+Assigned User:
+<select name="userId" style="background:white;color:black;">
+  <option th:each="u : ${users}"
+          th:value="${u.id}"
+          th:text="${u.email}">
+  </option>
+</select>
+<br><br>
+
+Project:
+<select name="projectId">
+  <option th:each="p : ${projects}" 
+          th:value="${p.id}" 
+          th:text="${p.name}">
+  </option>
+</select>
+<br><br>
+
+assigned to:
+<select name="projectId">
+  <option th:each="p : ${projects}" 
+          th:value="${p.id}" 
+          th:text="${p.name}">
+  </option>
+</select>
+<br><br>
+
+Due Date:
+<input type="date" name="dueDate"/><br><br>
+
+Priority:
+<select name="priority">
+    <option value="">All Priority</option>
+    
+    <option value="LOW">LOW</option>
+    
+    <option value="MEDIUM">MEDIUM</option>
+    <option value="HIGH">HIGH</option>
+</select>
+<br><br>
+
+
+Attachment:
+<input type="file" name="files" multiple/>
+<br><br>
+
+<button type="submit">Save</button>
+
+</form>
+
+<a href="/tasks">Back</a>
+
+</body>
+</html>-->
+
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Task</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg,#2563eb,#7c3aed);
+            padding-bottom: 70px;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            padding: 40px 15px;
+        }
+
+        .card {
+            width: 700px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .field {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        input[type="file"] {
+            padding: 4px;
+        }
+
+        .btn {
+            background: #6366f1;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #4f46e5;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+            font-weight: bold;
+            color: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>➕ Create Task</h2>
+
+        <form action="/tasks/save" method="post" enctype="multipart/form-data">
+
+            <div class="field">
+                <label>Title</label>
+                <input type="text" name="title" required/>
+            </div>
+
+            <div class="field">
+                <label>Status</label>
+                <select name="status">
+                    <option>TODO</option>
+                    <option>IN_PROGRESS</option>
+                    <option>DONE</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Assigned User</label>
+                <select name="userId">
+                    <option th:each="u : ${users}"
+                            th:value="${u.id}"
+                            th:text="${u.email}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Project</label>
+                <select name="projectId">
+                    <option th:each="p : ${projects}"
+                            th:value="${p.id}"
+                            th:text="${p.name}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Due Date</label>
+                <input type="date" name="dueDate"/>
+            </div>
+
+            <div class="field">
+                <label>Priority</label>
+                <select name="priority">
+                    <option value="LOW">LOW</option>
+                    <option value="MEDIUM">MEDIUM</option>
+                    <option value="HIGH">HIGH</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Attachment</label>
+                <input type="file" name="files" multiple/>
+            </div>
+
+            <button class="btn" type="submit">💾 Save Task</button>
+
+        </form>
+
+        <a href="/tasks" class="back-link">⬅ Back to Tasks</a>
+
+    </div>
+
+</div>
+
+
+<!-- Footer fragment -->
+<div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>
+

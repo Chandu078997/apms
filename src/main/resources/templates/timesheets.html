@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body style="
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    margin:0;
+    padding:0;
+">
+
+<div style="
+    max-width:1000px;
+    margin:40px auto;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.2);
+">
+
+<h2 style="text-align:center;margin-bottom:20px;">⏳ Timesheets</h2>
+
+<div style="margin-bottom:15px;">
+
+    <a href="/timesheets/new" style="
+        background:#10b981;
+        color:white;
+        padding:10px 14px;
+        border-radius:8px;
+        text-decoration:none;
+        font-weight:bold;
+    ">➕ Add Timesheet</a>
+
+    <a href="/timesheets/weekly" style="margin-left:8px;">📅 Weekly</a>
+    <a href="/timesheets/monthly" style="margin-left:8px;">📆 Monthly</a>
+    <a href="/timesheets/export" style="margin-left:8px;">📥 Export Excel</a>
+
+    <a href="/timesheets" style="
+        margin-left:10px;
+        text-decoration:none;
+        font-weight:bold;
+    ">⬅ Back</a>
+</div>
+
+<table style="
+    width:100%;
+    border-collapse:collapse;
+    text-align:center;
+">
+
+<tr style="background:#6366f1;color:white;">
+<th style="padding:10px;">Date</th>
+<th style="padding:10px;">User</th>
+<th style="padding:10px;">Project</th>
+<th style="padding:10px;">Task</th>
+<th style="padding:10px;">Hours</th>
+<th style="padding:10px;">Actions</th>
+</tr>
+
+<tr th:each="t:${timesheets}" style="border-bottom:1px solid #ddd;">
+
+<td style="padding:8px;" th:text="${t.workDate}"></td>
+<td style="padding:8px;" th:text="${t.user.name}"></td>
+<td style="padding:8px;" th:text="${t.project.name}"></td>
+<td style="padding:8px;" th:text="${t.task.title}"></td>
+
+<td style="padding:8px;font-weight:bold;color:#059669;"
+    th:text="${t.hours}"></td>
+
+<td style="padding:8px;">
+
+    <a th:href="@{'/timesheets/edit/' + ${t.id}}"
+       style="color:#3b82f6;text-decoration:none;">✏</a> |
+
+    <a th:href="@{'/timesheets/delete/' + ${t.id}}"
+       onclick="return confirm('Delete timesheet?')"
+       style="color:#ef4444;text-decoration:none;">🗑</a> |
+
+    <a th:if="${!t.approved}"
+       th:href="@{'/timesheets/approve/' + ${t.id}}"
+       style="color:#10b981;text-decoration:none;">✅</a>
+
+    <span th:if="${t.approved}" style="color:green;font-weight:bold;">
+        Approved
+    </span>
+
+</td>
+
+</tr>
+
+</table>
+
+<div style="margin-top:25px;text-align:center;color:#666;font-size:14px;">
+Total productivity tracking for all team members
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+</div>
+
+</body>
+</html>

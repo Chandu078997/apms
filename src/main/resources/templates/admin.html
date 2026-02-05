@@ -1,0 +1,238 @@
+<!--  <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+</head>
+
+<body>
+
+<h2>👑 Admin Dashboard</h2>
+
+<p>Total Users: <b th:text="${usersCount}"></b></p>
+<p>Total Projects: <b th:text="${projectsCount}"></b></p>
+<p>Total Tasks: <b th:text="${tasksCount}"></b></p>
+
+<hr>
+
+<ul>
+    <li><a href="/users">👤 Manage Users</a></li>
+    <li><a href="/projects">📁 All Projects</a></li>
+    <li><a href="/tasks">✅ All Tasks</a></li>
+    <li><a href="/tasks/kanban">📊 Kanban</a></li>
+</ul>
+
+<br>
+
+<a href="/logout">Logout</a>
+
+</body>
+</html>
+-->
+<!-- 
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+    
+</head>
+
+<body>
+
+<h2>👑 Admin Dashboard</h2>
+Users: <span th:text="${usersCount}"></span><br>
+Projects: <span th:text="${projectsCount}"></span><br>
+Tasks: <span th:text="${tasksCount}"></span><br>
+
+<hr>
+
+<ul>
+  <li><a href="/users">👤 Manage Users</a></li>
+  <li><a href="/projects">📁 All Projects</a></li>
+  <li><a href="/tasks">✅ All Tasks</a></li>
+  <li><a href="/tasks/kanban">📊 Kanban</a></li>
+</ul>
+
+<a href="/logout">Logout</a>
+<div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>
+-->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+</head>
+
+<body style="
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg,rgb(237, 212, 0),#764ba2);
+    margin:0;
+    padding:0;
+">
+
+<div style="
+    max-width: 900px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+">
+
+<h2 style="
+    text-align:center;
+    color:#333;
+    margin-bottom:25px;
+">
+👑 Admin Dashboard
+</h2>
+
+<!-- Stats Section -->
+<div style="
+    display:flex;
+    justify-content:space-around;
+    gap:15px;
+    margin-bottom:25px;
+">
+
+    <div style="
+        flex:1;
+        background:#f1f5ff;
+        padding:20px;
+        text-align:center;
+        border-radius:10px;
+        font-weight:bold;
+    ">
+        Users<br>
+        <span style="font-size:22px;color:#4f46e5" th:text="${usersCount}"></span>
+    </div>
+
+    <div style="
+        flex:1;
+        background:#ecfdf5;
+        padding:20px;
+        text-align:center;
+        border-radius:10px;
+        font-weight:bold;
+    ">
+        Projects<br>
+        <span style="font-size:22px;color:#059669" th:text="${projectsCount}"></span>
+    </div>
+
+    <div style="
+        flex:1;
+        background:#fff7ed;
+        padding:20px;
+        text-align:center;
+        border-radius:10px;
+        font-weight:bold;
+    ">
+        Tasks<br>
+        <span style="font-size:22px;color:#ea580c" th:text="${tasksCount}"></span>
+    </div>
+
+</div>
+
+<hr style="margin:20px 0;">
+
+<!-- Navigation -->
+<ul style="
+    list-style:none;
+    padding:0;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+">
+
+  <li>
+    <a href="/users" style="
+        display:block;
+        padding:12px;
+        text-decoration:none;
+        background:#6366f1;
+        color:white;
+        border-radius:8px;
+        text-align:center;
+    ">👤 Manage Users</a>
+  </li>
+
+  <li>
+    <a href="/projects" style="
+        display:block;
+        padding:12px;
+        text-decoration:none;
+        background:#10b981;
+        color:white;
+        border-radius:8px;
+        text-align:center;
+    ">📁 All Projects</a>
+  </li>
+
+  <li>
+    <a href="/tasks" style="
+        display:block;
+        padding:12px;
+        text-decoration:none;
+        background:#f59e0b;
+        color:white;
+        border-radius:8px;
+        text-align:center;
+    ">✅ All Tasks</a>
+  </li>
+
+  <li>
+    <a href="/tasks/kanban" style="
+        display:block;
+        padding:12px;
+        text-decoration:none;
+        background:#3b82f6;
+        color:white;
+        border-radius:8px;
+        text-align:center;
+    ">📊 Kanban</a>
+  </li>
+  <li>
+    <a href="/timesheets" style="
+        display:block;
+        padding:12px;
+        text-decoration:none;
+        background:#8b5cf6;
+        color:white;
+        border-radius:8px;
+        text-align:center;
+    ">⏳ Timesheets</a>
+  </li>
+  <li>
+    <a href="/workflows" style="
+        display:block;
+        padding:12px;
+        text-decoration:none;
+        background:#f59e0b;
+        color:white;
+        border-radius:8px;
+        text-align:center;
+    ">⚡ Workflow Rules</a>
+</li>
+  
+</ul>
+
+<br>
+
+<!-- Logout -->
+<div style="text-align:center;">
+    <a href="/logout" style="
+        color:#dc2626;
+        font-weight:bold;
+        text-decoration:none;
+    ">Logout</a>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+</div>
+
+</body>
+</html>
+

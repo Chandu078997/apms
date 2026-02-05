@@ -1,0 +1,528 @@
+<!--  
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body><!--  
+<h2>Tasks</h2>
+
+<a href="/tasks/new">Create Task</a>
+
+<table border="1">
+<tr>
+    <th>Title</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+
+<tr th:each="t : ${tasks}">
+    <td th:text="${t.title}"></td>
+    <td th:text="${t.status}"></td>
+    
+    <td>
+        <a th:href="@{'/tasks/done/' + ${t.id}}">Mark Done</a>
+    </td>
+</tr>
+</table>
+
+
+<h2>Tasks</h2>
+
+<a href="/tasks/new">Create Task</a>
+
+<table border="1">
+
+<tr>
+    <th>Title</th>
+    <th>Status</th>
+    <th>Assigned To</th>
+    <th>Action</th>
+</tr>
+
+<tr th:each="t : ${tasks}">
+
+    <td th:text="${t.title}"></td>
+
+    <td th:text="${t.status}"></td>
+
+    <td th:text="${t.assignedTo != null ? t.assignedTo.name : 'Not Assigned'}"></td>
+
+    <td>
+        <a th:href="@{'/tasks/' + ${t.id}}">View</a> |
+        <a th:href="@{'/tasks/done/' + ${t.id}}">Done</a>
+    </td>
+
+</tr>
+
+</table>
+
+</body>
+</html>
+
+-->
+
+
+<!--  
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Tasks</title>
+
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th, td {
+            padding: 8px;
+            border: 1px solid black;
+            text-align: center;
+        }
+
+        .overdue {
+            background-color: #ffcccc;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>📋 Tasks</h2>
+
+<br>
+<a href="/tasks/new">➕ Create Task</a>
+<a href="/tasks/kanban">📊 Kanban Board</a>
+
+<br><br>
+
+<table border="1">
+
+<tr>
+    <th>Title</th>
+    <th>Status</th>
+    <th>Priority</th>
+    <th>Due Date</th>
+    <th>Assigned To</th>
+    <th>Attachments</th>
+    <th>Actions</th>
+</tr>
+
+<tr th:each="t : ${tasks}"
+    th:classappend="${t.dueDate != null and t.dueDate.isBefore(T(java.time.LocalDate).now()) and t.status != 'DONE'} ? 'overdue' : ''">
+
+      <td th:text="${t.title}"></td>
+
+   
+    <td th:text="${t.status}"></td>
+
+    
+    <td th:text="${t.priority}"></td>
+
+    <td th:text="${t.dueDate} ?: '—'"></td>
+
+    
+    <td th:text="${t.assignedTo != null ? t.assignedTo.name : 'Not Assigned'}"></td>
+<td>
+    <a th:if="${t.attachmentPath != null}"
+       th:href="@{'/tasks/download/' + ${t.id}}">
+        📎 Download
+    </a>
+    <td>
+    <a th:href="@{'/tasks/edit/' + ${task.id}}">Edit</a> |
+    <a th:href="@{'/tasks/delete/' + ${task.id}}"
+       onclick="return confirm('Delete task?')">Delete</a>
+</td>
+    
+</td>
+
+
+
+
+    <td>
+        <a th:href="@{'/tasks/' + ${t.id}}">👁 View</a> |
+        <a th:href="@{'/tasks/done/' + ${t.id}}">✅ Done</a>
+    </td>
+
+</tr>
+
+</table>
+
+</body>
+</html>
+
+-->
+<!--  
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Tasks</title>
+
+<style>
+    table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    th, td {
+        padding: 8px;
+        border: 1px solid black;
+        text-align: center;
+    }
+
+    .overdue {
+        background-color: #ffcccc;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>📋 Tasks</h2>
+
+<br>
+<a href="/tasks/new">➕ Create Task</a><br>
+<a href="/tasks/kanban">📊 Kanban Board</a><br>
+<a href="/tasks/summary">📊Summary</a><br>
+<a href="/tasks/export/excel">>📥 Export Excel</a><br>
+<a href="/tasks/export/pdf">📄PDF</a>
+<form method="get" action="tasks/search" style="margin-bottom:15px;">
+
+    <input type="text"
+           name="title"
+           placeholder="Search by title"
+           th:value="${param.title}" />
+
+    <select name="status">
+        <option value="">All Status</option>
+        <option value="TODO" th:selected="${param.status=='TODO'}">TODO</option>
+        <option value="IN_PROGRESS" th:selected="${param.status=='IN_PROGRESS'}">IN_PROGRESS</option>
+        <option value="DONE" th:selected="${param.status=='DONE'}">DONE</option>
+    </select>
+
+    <button type="submit">🔎 Search</button>
+    <a href="/tasks">❌ Clear</a>
+
+</form>
+
+
+<br><br>
+
+<table>
+
+<tr>
+    <th>Title</th>
+    <th>Status</th>
+    <th>Priority</th>
+    <th>Due Date</th>
+    <th>Assigned To</th>
+    <th>Attachments</th>
+    <th>Actions</th>
+</tr>
+
+    
+    <tr th:each="t : ${tasks}">
+
+    <td th:text="${t.title}"></td>
+
+    <td th:text="${t.status}"></td>
+
+   <td th:text="${t.priority}">
+        <span th:if="${t.priority != null and t.priority == 'HIGH'}">🔴</span>
+        <span th:if="${t.priority != null and t.priority == 'MEDIUM'}">🟡</span>
+        <span th:if="${t.priority != null and t.priority == 'LOW'}">🟢</span>
+    </td>
+
+
+
+   
+    <td th:text="${t.dueDate} ?: '—'"></td>
+
+    <td th:text="${t.assignedTo != null ? t.assignedTo.name : 'Not Assigned'}"></td>
+
+   
+    <td>
+    <div th:if="${t.attachmentName != null}"
+         th:with="files=${#strings.arraySplit(t.attachmentName, ',')}">
+
+        <div th:each="f : ${files}">
+            <a th:href="@{'/uploads/' + ${f}}">📎 [[${f}]]</a>
+            <br>
+        </div>
+
+    </div>
+</td>
+
+
+
+  
+    <td>
+        <a th:href="@{/tasks/{id}(id=${t.id})}">👁 View</a> |
+        <a th:href="@{/tasks/done/{id}(id=${t.id})}">✅ Done</a> |
+        <a th:href="@{/tasks/edit/{id}(id=${t.id})}">✏ Edit</a> |
+        <a th:href="@{/tasks/delete/{id}(id=${t.id})}"
+           onclick="return confirm('Delete task?')">🗑 Delete</a>
+    </td>
+
+</tr>
+
+</table>
+<br><br>
+
+<div>
+
+    <a th:if="${currentPage > 0}"
+       th:href="@{'/tasks?page=' + ${currentPage-1}}">
+        ⬅ Previous
+    </a>
+
+    <span>
+        Page [[${currentPage+1}]] of [[${totalPages}]]
+    </span>
+
+    <a th:if="${currentPage+1 < totalPages}"
+       th:href="@{'/tasks?page=' + ${currentPage+1}}">
+        Next ➡
+    </a>
+
+</div>
+
+
+</body>
+</html>-->
+
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Tasks</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg,#e0e7ff,#f8fafc);
+        padding-bottom: 70px;
+    }
+
+    h2 {
+        text-align: center;
+        margin-top: 25px;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 30px auto;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    /* Top buttons */
+    .top-links a {
+        display: inline-block;
+        margin: 5px 8px 10px 0;
+        padding: 8px 14px;
+        text-decoration: none;
+        border-radius: 6px;
+        color: white;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .create { background:#6366f1; }
+    .kanban { background:#0ea5e9; }
+    .summary { background:#10b981; }
+    .excel { background:#16a34a; }
+    .pdf { background:#ef4444; }
+
+    /* Search */
+    .search-box {
+        margin: 15px 0;
+    }
+
+    .search-box input,
+    .search-box select {
+        padding: 6px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+
+    .search-box button {
+        padding: 6px 12px;
+        background: #6366f1;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    /* Table */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    th {
+        background: #f3f4f6;
+        padding: 10px;
+    }
+
+    td {
+        padding: 8px;
+        border-top: 1px solid #e5e7eb;
+        text-align: center;
+    }
+
+    tr:hover {
+        background: #f9fafb;
+    }
+
+    /* Overdue */
+    .overdue {
+        background-color: #ffe4e6;
+    }
+
+    /* Action links */
+    .actions a {
+        text-decoration: none;
+        margin: 0 3px;
+        font-size: 14px;
+    }
+
+    /* Pagination */
+    .pagination {
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    .pagination a {
+        text-decoration: none;
+        padding: 6px 10px;
+        background: #6366f1;
+        color: white;
+        border-radius: 5px;
+        margin: 0 5px;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>📋 Tasks</h2>
+
+<div class="container">
+
+    <!-- Top Buttons -->
+    <div class="top-links">
+        <a href="/tasks/new" class="create">➕ Create Task</a>
+        <a href="/tasks/kanban" class="kanban">📊 Kanban</a>
+        <a href="/tasks/summary" class="summary">📈 Summary</a>
+        <a href="/tasks/export/excel" class="excel">📥 Excel</a>
+        <a href="/tasks/export/pdf" class="pdf">📄 PDF</a>
+    </div>
+
+
+    <!-- Search -->
+    <form method="get" action="tasks/search" class="search-box">
+
+        <input type="text"
+               name="title"
+               placeholder="Search by title"
+               th:value="${param.title}" />
+
+        <select name="status">
+            <option value="">All Status</option>
+            <option value="TODO" th:selected="${param.status=='TODO'}">TODO</option>
+            <option value="IN_PROGRESS" th:selected="${param.status=='IN_PROGRESS'}">IN_PROGRESS</option>
+            <option value="DONE" th:selected="${param.status=='DONE'}">DONE</option>
+        </select>
+
+        <button type="submit">🔎 Search</button>
+        <a href="/tasks">❌ Clear</a>
+    </form>
+
+
+    <!-- Table -->
+    <table>
+
+        <tr>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Priority</th>
+            <th>Due Date</th>
+            <th>Assigned To</th>
+            <th>Attachments</th>
+            <th>Actions</th>
+        </tr>
+
+        <tr th:each="t : ${tasks}">
+
+            <td th:text="${t.title}"></td>
+
+            <td th:text="${t.status}"></td>
+
+            <td>
+                <span th:if="${t.priority == 'HIGH'}">🔴 HIGH</span>
+                <span th:if="${t.priority == 'MEDIUM'}">🟡 MEDIUM</span>
+                <span th:if="${t.priority == 'LOW'}">🟢 LOW</span>
+            </td>
+
+            <td th:text="${t.dueDate} ?: '—'"></td>
+
+            <td th:text="${t.assignedTo != null ? t.assignedTo.name : 'Not Assigned'}"></td>
+
+            <td>
+                <div th:if="${t.attachmentName != null}"
+                     th:with="files=${#strings.arraySplit(t.attachmentName, ',')}">
+                    <div th:each="f : ${files}">
+                        <a th:href="@{'/uploads/' + ${f}}">📎 [[${f}]]</a><br>
+                    </div>
+                </div>
+            </td>
+
+            <td class="actions">
+                <a th:href="@{/tasks/{id}(id=${t.id})}">👁</a>
+                <a th:href="@{/tasks/done/{id}(id=${t.id})}">✅</a>
+                <a th:href="@{/tasks/edit/{id}(id=${t.id})}">✏</a>
+                <a th:href="@{/tasks/delete/{id}(id=${t.id})}"
+                   onclick="return confirm('Delete task?')">🗑</a>
+            </td>
+
+        </tr>
+
+    </table>
+
+
+    <!-- Pagination -->
+    <div class="pagination">
+
+        <a th:if="${currentPage > 0}"
+           th:href="@{'/tasks?page=' + ${currentPage-1}}">
+            ⬅ Prev
+        </a>
+
+        <span>
+            Page [[${currentPage+1}]] of [[${totalPages}]]
+        </span>
+
+        <a th:if="${currentPage+1 < totalPages}"
+           th:href="@{'/tasks?page=' + ${currentPage+1}}">
+            Next ➡
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- Footer -->
+<div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>
+
